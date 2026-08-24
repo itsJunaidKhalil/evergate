@@ -1,6 +1,12 @@
 import type { SVGProps } from "react";
 
-/** EverGate mark — hexagonal tech seal with EG monogram (not a gate/arch). */
+const BLUE = "#1a4b9c";
+const ACCENT = "#3b86cf";
+
+/**
+ * EverGate mark — hex seal with ascending signal bars.
+ * Two-tone: primary blue frame with an accent edge and accent lead bar.
+ */
 export function Logo({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -11,31 +17,39 @@ export function Logo({ className, ...props }: SVGProps<SVGSVGElement>) {
       aria-hidden="true"
       {...props}
     >
+      {/* Hex frame */}
       <path
-        d="M32 3L55 16.5V47.5L32 61L9 47.5V16.5L32 3Z"
-        stroke="currentColor"
-        strokeWidth="3.25"
+        d="M32 4 L56 18 V46 L32 60 L8 46 V18 Z"
+        stroke={BLUE}
+        strokeWidth="4"
         strokeLinejoin="round"
+        strokeLinecap="round"
       />
-      {/* Stylized E */}
+      {/* Accent edge — the "live" side of the seal */}
       <path
-        d="M18 22h14M18 32h11M18 42h14M18 22v20"
-        stroke="currentColor"
-        strokeWidth="3.25"
-        strokeLinecap="square"
+        d="M32 4 L56 18"
+        stroke={ACCENT}
+        strokeWidth="4"
+        strokeLinecap="round"
       />
-      {/* Stylized G */}
+      {/* Ascending signal bars */}
       <path
-        d="M46 24.5c-1.4-2.6-4.2-4.2-7.4-4.2-4.9 0-8.6 3.6-8.6 8.7s3.7 8.7 8.6 8.7c2.9 0 5.4-1.2 6.9-3.2"
-        stroke="currentColor"
-        strokeWidth="3.25"
-        strokeLinecap="square"
+        d="M22 44 V36"
+        stroke={BLUE}
+        strokeWidth="4.5"
+        strokeLinecap="round"
       />
       <path
-        d="M37 32.5h9.5V38"
-        stroke="currentColor"
-        strokeWidth="3.25"
-        strokeLinecap="square"
+        d="M32 44 V30"
+        stroke={BLUE}
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M42 44 V23"
+        stroke={ACCENT}
+        strokeWidth="4.5"
+        strokeLinecap="round"
       />
     </svg>
   );

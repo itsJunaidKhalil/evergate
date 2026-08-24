@@ -53,7 +53,7 @@ function SheetTitle({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn("text-lg font-semibold tracking-wide text-ink", className)}
+      className={cn("pr-10 text-lg font-semibold text-ink", className)}
       {...props}
     />
   );

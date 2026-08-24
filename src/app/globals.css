@@ -6,10 +6,18 @@
   --blue: #1a4b9c;
   --blue-deep: #0f2f6b;
   --blue-soft: #e8eef8;
+  --accent: #3b86cf;
   --paper: #f4f7fb;
   --line: #d7e0ec;
   --muted: #5c6b80;
   --ink: #142033;
+  --header-h: 4rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 4.25rem;
+  }
 }
 
 @theme inline {
@@ -18,6 +26,7 @@
   --color-blue: var(--blue);
   --color-blue-deep: var(--blue-deep);
   --color-blue-soft: var(--blue-soft);
+  --color-accent: var(--accent);
   --color-paper: var(--paper);
   --color-line: var(--line);
   --color-muted: var(--muted);
@@ -33,6 +42,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps anchored headings clear of the sticky header */
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
 }
 
 body {
@@ -44,6 +55,140 @@ body {
 ::selection {
   background: color-mix(in srgb, var(--blue) 28%, white);
   color: var(--blue-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@keyframes eg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eg-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Radar ping — hexagons expanding outward from the mark */
+@keyframes eg-ping {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+/* Breathing pulse for the centre mark */
+@keyframes eg-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes eg-blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes eg-hero-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1000%);
+    opacity: 0;
+  }
+}
+
+.eg-hero-scan {
+  animation: eg-hero-scan 9s ease-in-out infinite;
+}
+
+/* SVG shapes need an explicit box so scale/rotate stay centred */
+.eg-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.eg-spin {
+  animation: eg-spin 30s linear infinite;
+}
+
+.eg-spin-rev {
+  animation: eg-spin-rev 22s linear infinite;
+}
+
+.eg-ping {
+  animation: eg-ping 5.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+.eg-ping-2 {
+  animation-delay: 1.8s;
+}
+
+.eg-ping-3 {
+  animation-delay: 3.6s;
+}
+
+.eg-sweep {
+  animation: eg-spin 7s linear infinite;
+}
+
+.eg-pulse {
+  animation: eg-pulse 4.5s ease-in-out infinite;
+}
+
+.eg-blink {
+  animation: eg-blink 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .eg-spin,
+  .eg-spin-rev,
+  .eg-sweep {
+    animation-duration: 90s;
+  }
+
+  .eg-ping {
+    animation-duration: 12s;
+  }
+
+  .eg-pulse,
+  .eg-blink,
+  .eg-hero-scan {
+    animation: none;
+  }
 }
 
 .tech-grid {
