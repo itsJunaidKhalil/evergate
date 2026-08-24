@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #142033;
+  --blue: #1a4b9c;
+  --blue-deep: #0f2f6b;
+  --blue-soft: #e8eef8;
+  --paper: #f4f7fb;
+  --line: #d7e0ec;
+  --muted: #5c6b80;
+  --ink: #142033;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-blue: var(--blue);
+  --color-blue-deep: var(--blue-deep);
+  --color-blue-soft: var(--blue-soft);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-white: #ffffff;
+  --font-sans: var(--font-chakra);
+  --font-mono: var(--font-tech);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--blue) 28%, white);
+  color: var(--blue-deep);
+}
+
+.tech-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(26, 75, 156, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 75, 156, 0.055) 1px, transparent 1px),
+    radial-gradient(
+      ellipse 80% 55% at 75% 15%,
+      rgba(26, 75, 156, 0.09),
+      transparent 55%
+    );
+  background-size:
+    48px 48px,
+    48px 48px,
+    100% 100%;
+}
